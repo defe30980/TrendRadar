@@ -160,7 +160,9 @@ jobs:
           GENERIC_WEBHOOK_TEMPLATE: ${{ secrets.GENERIC_WEBHOOK_TEMPLATE }}
           # AI 配置（ai_analysis 和 ai_translation 共享模型配置）
           AI_ANALYSIS_ENABLED: ${{ secrets.AI_ANALYSIS_ENABLED }}
-          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}         
+          CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_AI_TOKEN }}         
+          CLOUDFLARE_ACCOUNT_ID: "017ace99e40fc43b5491f41cdbb0231f"
           AI_MODEL: ${{ secrets.AI_MODEL }}
           AI_API_BASE: ${{ secrets.AI_API_BASE }}
           # 远程存储配置
