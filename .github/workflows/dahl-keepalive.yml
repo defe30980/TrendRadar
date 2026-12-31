@@ -1,0 +1,17 @@
+name: Dahl Keepalive
+
+on:
+  schedule:
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Dahl
+        run: |
+          curl -sS -X POST "https://inference.dahl.global/v1/chat/completions" \
+            -H "Authorization: Bearer ${{ secrets.DAHL_API_KEY }}" \
+            -H "Content-Type: application/json" \
+            -d '{"model":"deepseek-ai/DeepSeek-V4-Flash-0731","messages":[{"role":"user","content":"hi"}],"max_tokens":1}' || true
