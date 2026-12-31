@@ -29,14 +29,14 @@ on:
     #
     # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     #
-    # 📝 修改运行时间：只改第一个数字（0-59），表示每小时第几分钟运行
-    # 📝 Change time: Only modify the first number (0-59) = minute of each hour
+    # 📝 运行时间：北京时间早晚各一次 08:00 / 20:00（UTC 00:00 / 12:00）
+    # 📝 Schedule: twice daily at Beijing 08:00 / 20:00 (UTC 00:00 / 12:00)
     #
     # 示例 / Examples:
-    #   "15 * * * *"     → 每小时第15分钟 / minute 15 every hour
-    #   "30 0-14 * * *"  → 北京时间 8:00-22:00 每小时第30分钟 / Beijing 8am-10pm
+    #   "0 0,12 * * *"  → 北京时间 08:00 和 20:00 / Beijing 08:00 and 20:00
+    #   手动触发保留 workflow_dispatch，可随时手动运行 / Manual run via workflow_dispatch
     #
-    - cron: "33 * * * *"
+    - cron: "0 0,12 * * *"  # 北京时间 08:00 和 20:00（UTC 00:00 和 12:00），早晚各一次
 
   workflow_dispatch:
 
